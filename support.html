@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; FAQ — Foundry</title>
+  <style>
+    :root { --bg:#ffffff; --surface:#f5f7fb; --text:#111827; --muted:#4b5563; --accent:#1877f2; --border:#e5e7eb; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0b0d12; --surface:#141821; --text:#f3f4f6; --muted:#9ca3af; --accent:#3b9eff; --border:#232a37; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+    }
+    .container { max-width: 740px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    header a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    h1 { font-size: 2rem; margin-bottom: 12px; }
+    h2 { font-size: 1.15rem; margin-top: 26px; margin-bottom: 6px; }
+    p, li { color: var(--muted); margin-bottom: 10px; }
+    ol, ul { padding-left: 20px; }
+    code { background: var(--surface); padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="index.html">&larr; Foundry</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </header>
+
+    <h1>Support &amp; Setup Guide</h1>
+    <p>Need help connecting GitHub or App Store Connect, or found a bug? Here are answers to common setup questions.</p>
+
+    <h2>Where do I find my App Store Connect Issuer ID &amp; .p8 Key?</h2>
+    <ol>
+      <li>Sign in to <a href="https://appstoreconnect.apple.com/access/integrations/api">App Store Connect &rarr; Users and Access &rarr; Integrations &rarr; App Store Connect API</a>.</li>
+      <li>Select the <strong>Team Keys</strong> tab (Individual Keys do not have an Issuer ID).</li>
+      <li>Copy your <strong>Issuer ID</strong> shown at the top of the table.</li>
+      <li>Create a Team Key with <strong>Admin</strong> (or <strong>App Manager + Developer</strong>) access, download the <code>AuthKey_XXXXXXXXXX.p8</code> file to iCloud Drive, and import it in Foundry <strong>Settings</strong>.</li>
+    </ol>
+
+    <h2>What GitHub Personal Access Token permissions are recommended?</h2>
+    <p>Create a <a href="https://github.com/settings/personal-access-tokens/new">Fine-Grained PAT</a> scoped to the repositories you want in Foundry with:</p>
+    <ul>
+      <li><strong>Contents:</strong> Read &amp; Write (Read for viewing commits/docs; Write for editing files from your phone)</li>
+      <li><strong>Actions:</strong> Read &amp; Write (for viewing job logs and triggering/re-running workflows)</li>
+      <li><strong>Issues:</strong> Read &amp; Write</li>
+      <li><strong>Pull requests:</strong> Read &amp; Write</li>
+    </ul>
+
+    <h2>Can I try Foundry before adding API keys?</h2>
+    <p>Yes! Tap <strong>Explore Interactive Demo</strong> during onboarding or enable <strong>Interactive Demo Mode</strong> in Settings to explore every feature using realistic offline sample data.</p>
+
+    <div class="card">
+      <strong>Report a Bug or Request a Feature</strong>
+      <p style="margin-top:6px; margin-bottom:0;">
+        Open an issue at <a href="https://github.com/rpseth/foundry-site/issues">github.com/rpseth/foundry-site/issues</a> and include your iOS version and steps to reproduce.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

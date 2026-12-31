@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foundry — Developer Mission Control for iPhone</title>
+  <meta name="description" content="GitHub, App Store Connect, Xcode Cloud, TestFlight, and offline documentation in one zero-server iOS app." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f7fb;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #1877f2;
+      --border: #e5e7eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d12;
+        --surface: #141821;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --accent: #3b9eff;
+        --border: #232a37;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--text); }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; box-shadow: 0 2px 8px rgba(0,0,0,0.14); }
+    nav { display: flex; gap: 20px; font-size: 0.95rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    .hero { text-align: center; padding: 56px 0 40px; }
+    .hero-icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 32px rgba(0,0,0,0.18); margin-bottom: 22px; }
+    .icon-dark { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .icon-light { display: none; }
+      .icon-dark { display: inline-block; }
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; margin-bottom: 14px; }
+    .subtitle { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 0 auto 28px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(24, 119, 242, 0.12); color: var(--accent);
+      font-weight: 600; font-size: 0.85rem; margin-bottom: 16px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 32px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 0.88rem; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <img class="icon-light" src="icon-light.png" alt="Foundry icon" />
+        <img class="icon-dark" src="icon-dark.png" alt="Foundry icon" />
+        Foundry
+      </a>
+      <nav>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <img class="hero-icon icon-light" src="icon-light.png" alt="Foundry App Icon" />
+      <img class="hero-icon icon-dark" src="icon-dark.png" alt="Foundry App Icon" />
+      <div><span class="pill">Zero Servers &bull; 100% On-Device Keychain</span></div>
+      <h1>Developer Mission Control for iPhone</h1>
+      <p class="subtitle">
+        Unify GitHub repos, commit diffs, pull requests, Xcode Cloud builds, TestFlight releases, App Store reviews, and offline documentation in one fast native iOS app.
+      </p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Unified Project Hub</h3>
+        <p>Link any GitHub repository with its App Store Connect app to monitor commits, CI runs, TestFlight builds, and App Review status together.</p>
+      </div>
+      <div class="card">
+        <h3>Native Code, Diffs &amp; PRs</h3>
+        <p>Browse repo files, edit &amp; commit directly from your phone, inspect color-coded commit &amp; PR diffs, approve, and merge—even on private repos.</p>
+      </div>
+      <div class="card">
+        <h3>Xcode Cloud &amp; TestFlight</h3>
+        <p>Trigger Xcode Cloud workflows in one tap, edit TestFlight "What to Test" release notes, assign builds to beta groups, and invite testers.</p>
+      </div>
+      <div class="card">
+        <h3>Apple Developer &amp; Reviews</h3>
+        <p>Monitor expiring certificates and provisioning profiles, register device UDIDs from your clipboard, and reply to App Store customer reviews.</p>
+      </div>
+      <div class="card">
+        <h3>Offline Docs &amp; Apple DocC</h3>
+        <p>Cache repository Markdown docs for offline reading and search Apple Developer Documentation natively on the go.</p>
+      </div>
+      <div class="card">
+        <h3>Privacy-First Architecture</h3>
+        <p>Your GitHub PAT and Apple .p8 API key stay strictly inside your iPhone Keychain. ES256 JWTs are signed locally with CryptoKit—no backend servers, no tracking.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Foundry. Built for iOS developers.</span>
+      <div style="display:flex; gap:18px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support &amp; FAQ</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
