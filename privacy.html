@@ -4,60 +4,73 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Foundry</title>
-  <style>
-    :root { --bg:#ffffff; --surface:#f5f7fb; --text:#111827; --muted:#4b5563; --accent:#1877f2; --border:#e5e7eb; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg:#0b0d12; --surface:#141821; --text:#f3f4f6; --muted:#9ca3af; --accent:#3b9eff; --border:#232a37; }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.7;
-    }
-    .container { max-width: 740px; margin: 0 auto; padding: 28px 20px 64px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
-    header a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    h1 { font-size: 2rem; margin-bottom: 8px; }
-    .updated { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
-    h2 { font-size: 1.2rem; margin-top: 28px; margin-bottom: 8px; }
-    p, li { color: var(--muted); margin-bottom: 12px; }
-    ul { padding-left: 20px; }
-    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
-  </style>
+  <meta name="description" content="Foundry collects zero personal data, analytics, or credentials. All keys stay in your iPhone Keychain." />
+  <meta property="og:title" content="Privacy Policy — Foundry" />
+  <meta property="og:description" content="Foundry collects zero personal data, analytics, or credentials. All keys stay in your iPhone Keychain." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="container">
     <header>
-      <a href="index.html">&larr; Foundry</a>
-      <a href="support.html">Support</a>
+      <a class="brand" href="index.html">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1877f2" />
+              <stop offset="100%" stop-color="#0f4eb8" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#brand-grad)" />
+          <path d="M20 18h25v7H27.5v5.5H41v7H27.5V48H20V18z" fill="#ffffff" />
+          <circle cx="45" cy="43" r="4.5" fill="#93c5fd" />
+        </svg>
+        Foundry
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="support.html">Support</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+      </nav>
     </header>
 
-    <h1>Privacy Policy</h1>
-    <p class="updated">Effective Date: December 31, 2026</p>
+    <main class="prose">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Effective Date: December 31, 2026</p>
 
-    <div class="box">
-      <strong>Short version:</strong> Foundry does not collect, store, track, sell, or transmit your personal data or API credentials to any developer server or third-party analytics service. Everything runs directly on your iPhone.
-    </div>
+      <div class="callout">
+        <strong>Short version:</strong> Foundry does not collect, store, track, sell, or transmit your personal data or API credentials to any developer server or third-party analytics service. Everything runs directly on your iPhone.
+      </div>
 
-    <h2>1. Data Collection</h2>
-    <p>Foundry collects <strong>zero</strong> personal data, usage analytics, crash telemetry, or advertising identifiers. There is no Foundry backend server.</p>
+      <h2>1. Data Collection</h2>
+      <p>Foundry collects <strong>zero</strong> personal data, usage analytics, crash telemetry, or advertising identifiers. There is no Foundry backend server.</p>
 
-    <h2>2. Credentials &amp; Security</h2>
-    <ul>
-      <li>Your GitHub Personal Access Token and App Store Connect API credentials (Issuer ID, Key ID, and <code>.p8</code> private key) are stored exclusively inside your device's encrypted <strong>iOS Keychain</strong> (<code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code>).</li>
-      <li>App Store Connect authentication tokens (ES256 JWTs) are generated locally on-device using Apple's <code>CryptoKit</code>.</li>
-      <li>Credentials are sent strictly over HTTPS directly from your device to official Apple (<code>api.appstoreconnect.apple.com</code>) and GitHub (<code>api.github.com</code>) APIs.</li>
-      <li>You can wipe all saved credentials from your device at any time under <strong>Settings &rarr; Wipe All Keychain Credentials</strong>.</li>
-    </ul>
+      <h2>2. Credentials &amp; Security</h2>
+      <ul>
+        <li>Your GitHub Personal Access Token and App Store Connect API credentials (Issuer ID, Key ID, and <code>.p8</code> private key) are stored exclusively inside your device's encrypted <strong>iOS Keychain</strong> (<code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code>).</li>
+        <li>App Store Connect authentication tokens (ES256 JWTs) are generated locally on-device using Apple's <code>CryptoKit</code>.</li>
+        <li>Credentials are sent strictly over HTTPS directly from your device to official Apple (<code>api.appstoreconnect.apple.com</code>) and GitHub (<code>api.github.com</code>) APIs.</li>
+        <li>You can wipe all saved credentials from your device at any time under <strong>Settings &rarr; Wipe All Keychain Credentials</strong>.</li>
+      </ul>
 
-    <h2>3. Local Storage</h2>
-    <p>Project links, cached offline Markdown documentation, and bookmarks are stored locally on your device using Apple's <code>SwiftData</code> and <code>UserDefaults</code>. Deleting the app removes all local app data.</p>
+      <h2>3. Local Storage</h2>
+      <p>Project links, cached offline Markdown documentation, and bookmarks are stored locally on your device using Apple's <code>SwiftData</code> and <code>UserDefaults</code>. Deleting the app removes all local app data.</p>
 
-    <h2>4. Third-Party Services</h2>
-    <p>When you configure Foundry to connect to GitHub, App Store Connect, or Apple Developer Documentation, requests are made directly between your device and those services under their respective privacy policies.</p>
+      <h2>4. Third-Party Services</h2>
+      <p>When you configure Foundry to connect to GitHub, App Store Connect, or Apple Developer Documentation, requests are made directly between your device and those services under their respective privacy policies.</p>
 
-    <h2>5. Contact</h2>
-    <p>If you have questions about this Privacy Policy, please visit the <a href="support.html">Support page</a> or open an issue at <a href="https://github.com/rpseth/foundry-site/issues">github.com/rpseth/foundry-site/issues</a>.</p>
+      <h2>5. Contact</h2>
+      <p>If you have questions about this Privacy Policy, please visit the <a href="support.html">Support page</a> or open an issue at <a href="https://github.com/rpseth/foundry-site/issues" target="_blank" rel="noopener noreferrer">github.com/rpseth/foundry-site/issues</a>.</p>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Foundry. Built for iOS developers.</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support &amp; FAQ</a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
