@@ -4,63 +4,92 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support &amp; FAQ — Foundry</title>
-  <style>
-    :root { --bg:#ffffff; --surface:#f5f7fb; --text:#111827; --muted:#4b5563; --accent:#1877f2; --border:#e5e7eb; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg:#0b0d12; --surface:#141821; --text:#f3f4f6; --muted:#9ca3af; --accent:#3b9eff; --border:#232a37; }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.7;
-    }
-    .container { max-width: 740px; margin: 0 auto; padding: 28px 20px 64px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
-    header a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    h1 { font-size: 2rem; margin-bottom: 12px; }
-    h2 { font-size: 1.15rem; margin-top: 26px; margin-bottom: 6px; }
-    p, li { color: var(--muted); margin-bottom: 10px; }
-    ol, ul { padding-left: 20px; }
-    code { background: var(--surface); padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-top: 20px; }
-  </style>
+  <meta name="description" content="Setup guide and FAQ for connecting GitHub and App Store Connect API keys in Foundry." />
+  <meta property="og:title" content="Support &amp; FAQ — Foundry" />
+  <meta property="og:description" content="Setup guide and FAQ for connecting GitHub and App Store Connect API keys in Foundry." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="container">
     <header>
-      <a href="index.html">&larr; Foundry</a>
-      <a href="privacy.html">Privacy Policy</a>
+      <a class="brand" href="index.html">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1877f2" />
+              <stop offset="100%" stop-color="#0f4eb8" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#brand-grad)" />
+          <path d="M20 18h25v7H27.5v5.5H41v7H27.5V48H20V18z" fill="#ffffff" />
+          <circle cx="45" cy="43" r="4.5" fill="#93c5fd" />
+        </svg>
+        Foundry
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="support.html" aria-current="page">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
     </header>
 
-    <h1>Support &amp; Setup Guide</h1>
-    <p>Need help connecting GitHub or App Store Connect, or found a bug? Here are answers to common setup questions.</p>
+    <main class="prose">
+      <h1>Support &amp; Setup Guide</h1>
+      <p>Need help connecting GitHub or App Store Connect, or found a bug? Here are answers to common setup questions.</p>
 
-    <h2>Where do I find my App Store Connect Issuer ID &amp; .p8 Key?</h2>
-    <ol>
-      <li>Sign in to <a href="https://appstoreconnect.apple.com/access/integrations/api">App Store Connect &rarr; Users and Access &rarr; Integrations &rarr; App Store Connect API</a>.</li>
-      <li>Select the <strong>Team Keys</strong> tab (Individual Keys do not have an Issuer ID).</li>
-      <li>Copy your <strong>Issuer ID</strong> shown at the top of the table.</li>
-      <li>Create a Team Key with <strong>Admin</strong> (or <strong>App Manager + Developer</strong>) access, download the <code>AuthKey_XXXXXXXXXX.p8</code> file to iCloud Drive, and import it in Foundry <strong>Settings</strong>.</li>
-    </ol>
+      <h2>Where do I find my App Store Connect Issuer ID &amp; .p8 Key?</h2>
+      <ol>
+        <li>Sign in to <a href="https://appstoreconnect.apple.com/access/integrations/api" target="_blank" rel="noopener noreferrer">App Store Connect &rarr; Users and Access &rarr; Integrations &rarr; App Store Connect API</a>.</li>
+        <li>Select the <strong>Team Keys</strong> tab (Individual Keys do not have an Issuer ID).</li>
+        <li>Copy your <strong>Issuer ID</strong> shown at the top of the table.</li>
+        <li>Create a Team Key with <strong>Admin</strong> (or <strong>App Manager + Developer</strong>) access, download the <code>AuthKey_XXXXXXXXXX.p8</code> file to iCloud Drive, and import it in Foundry <strong>Settings</strong>.</li>
+      </ol>
 
-    <h2>What GitHub Personal Access Token permissions are recommended?</h2>
-    <p>Create a <a href="https://github.com/settings/personal-access-tokens/new">Fine-Grained PAT</a> scoped to the repositories you want in Foundry with:</p>
-    <ul>
-      <li><strong>Contents:</strong> Read &amp; Write (Read for viewing commits/docs; Write for editing files from your phone)</li>
-      <li><strong>Actions:</strong> Read &amp; Write (for viewing job logs and triggering/re-running workflows)</li>
-      <li><strong>Issues:</strong> Read &amp; Write</li>
-      <li><strong>Pull requests:</strong> Read &amp; Write</li>
-    </ul>
+      <h2>What GitHub Personal Access Token permissions are recommended?</h2>
+      <p>Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-Grained PAT</a> scoped to the repositories you want in Foundry with:</p>
+      <ul>
+        <li><strong>Contents:</strong> Read &amp; Write (Read for viewing commits/docs; Write for editing files from your phone)</li>
+        <li><strong>Actions:</strong> Read &amp; Write (for viewing job logs and triggering/re-running workflows)</li>
+        <li><strong>Issues:</strong> Read &amp; Write</li>
+        <li><strong>Pull requests:</strong> Read &amp; Write</li>
+      </ul>
 
-    <h2>Can I try Foundry before adding API keys?</h2>
-    <p>Yes! Tap <strong>Explore Interactive Demo</strong> during onboarding or enable <strong>Interactive Demo Mode</strong> in Settings to explore every feature using realistic offline sample data.</p>
+      <h2>Can I try Foundry before adding API keys?</h2>
+      <p>Yes! Tap <strong>Explore Interactive Demo</strong> during onboarding or enable <strong>Interactive Demo Mode</strong> in Settings to explore every feature using realistic offline sample data.</p>
 
-    <div class="card">
-      <strong>Report a Bug or Request a Feature</strong>
-      <p style="margin-top:6px; margin-bottom:0;">
-        Open an issue at <a href="https://github.com/rpseth/foundry-site/issues">github.com/rpseth/foundry-site/issues</a> and include your iOS version and steps to reproduce.
-      </p>
-    </div>
+      <h2>Troubleshooting &amp; FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Why does App Store Connect return 401 Unauthorized?</summary>
+          <p>Verify that you selected a <strong>Team Key</strong> (not an Individual Key), that your Issuer ID and Key ID match the downloaded <code>.p8</code> file, and that your iPhone clock is set automatically in <strong>Settings &rarr; General &rarr; Date &amp; Time</strong> (ES256 JWTs require accurate timestamps).</p>
+        </details>
+        <details class="faq-item">
+          <summary>My private repository doesn't appear or returns 404</summary>
+          <p>If you use a Fine-Grained PAT, make sure the repository is explicitly selected under <strong>Repository access</strong> and that <strong>Metadata: Read-only</strong> plus <strong>Contents</strong> permissions are granted. Organization repositories may also require admin approval for Fine-Grained tokens.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I remove or rotate my stored API keys?</summary>
+          <p>Open Foundry <strong>Settings</strong> and tap <strong>Wipe All Keychain Credentials</strong> to immediately erase your GitHub PAT and App Store Connect <code>.p8</code> key from your iPhone Keychain.</p>
+        </details>
+      </div>
+
+      <div class="callout">
+        <strong>Report a Bug or Request a Feature</strong>
+        <p style="margin-top:6px;">
+          Open an issue at <a href="https://github.com/rpseth/foundry-site/issues" target="_blank" rel="noopener noreferrer">github.com/rpseth/foundry-site/issues</a> and include your iOS version and steps to reproduce.
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Foundry. Built for iOS developers.</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support &amp; FAQ</a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
